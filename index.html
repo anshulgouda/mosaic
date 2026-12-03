@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bodywise Companion</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f1fb;--sf:#fff;--ink:#201a33;--mut:#6b6485;--pl:#5a2d91;--pk:#ff4f86;--mt:#d9f5ea;--mtx:#0f6b4a;--ln:#e3dcf0;--wn:#fff1d6;--wnx:#7a4b00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15111f;--sf:#201a30;--ink:#f1ecfa;--mut:#a79fc0;--pl:#b48cf0;--pk:#ff7aa3;--mt:#10372b;--mtx:#6fe0b1;--ln:#35294d;--wn:#3a2c0f;--wnx:#f3c36b}}
+:root[data-theme=dark]{--bg:#15111f;--sf:#201a30;--ink:#f1ecfa;--mut:#a79fc0;--pl:#b48cf0;--pk:#ff7aa3;--mt:#10372b;--mtx:#6fe0b1;--ln:#35294d;--wn:#3a2c0f;--wnx:#f3c36b}
+html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0;line-height:1.15}
+.wrap{max-width:880px;margin:0 auto;padding:16px 16px 96px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.logo{font-family:'Bricolage Grotesque';font-weight:800;font-size:20px;color:var(--pl)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--sf);border-top:1px solid var(--ln);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5;overflow-x:auto;gap:2px}
+nav button{flex:1;min-width:64px;background:none;border:0;color:var(--mut);font:500 12px 'DM Sans';padding:6px 4px;border-radius:10px;cursor:pointer}
+nav button .i{display:block;font-size:20px}nav button[aria-current=page]{background:var(--mt);color:var(--mtx);font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.hero{background:var(--pl);color:#fff;border-radius:22px;padding:24px;margin-bottom:16px}
+.hero h1{font-size:30px;font-weight:800}.hero p{margin:8px 0 16px;opacity:.9}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.stat b{font:800 28px 'Bricolage Grotesque';color:var(--pl);display:block}
+.btn{background:var(--pk);color:#fff;border:0;border-radius:999px;padding:10px 18px;font:700 15px 'DM Sans';cursor:pointer}
+.btn.s{background:transparent;color:var(--pl);border:1.5px solid var(--pl)}.btn.w{background:#fff;color:var(--pl)}
+label{display:block;font-weight:500;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.chip{border:1.5px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:999px;padding:6px 14px;font:500 14px 'DM Sans';cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pl);border-color:var(--pl);color:#fff}
+.note{background:var(--wn);color:var(--wnx);border-radius:12px;padding:10px 14px;font-size:14px;margin:12px 0}
+.tag{display:inline-block;background:var(--mt);color:var(--mtx);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.row.done span{text-decoration:line-through;color:var(--mut)}.row input[type=checkbox]{width:22px;height:22px;flex:none}
+.x{background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer}
+.empty{color:var(--mut);text-align:center;padding:18px}
+#chat{height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.m{max-width:85%;padding:9px 13px;border-radius:14px;white-space:pre-wrap}.m.u{align-self:flex-end;background:var(--pl);color:#fff}.m.b{background:var(--bg);border:1px solid var(--ln)}
+details{margin-top:8px;color:var(--mut);font-size:14px}.sec{display:none}.sec.on{display:block}
+@media(prefers-reduced-motion:no-preference){.sec.on{animation:f .2s}@keyframes f{from{opacity:.4}}}
+:root{--bg:#f1f5f0;--sf:#fff;--ink:#1b2a22;--mut:#5f7268;--pl:#2f5d46;--pk:#3e7f5f;--mt:#e2efe6;--mtx:#1f5a3f;--ln:#dbe6de;--wn:#f6efd9;--wnx:#6b5314;--hero:#2f5d46;--btn:#2f6b4f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a15;--sf:#18251d;--ink:#e8f1ea;--mut:#9db3a5;--pl:#8fd1ac;--pk:#6fbf92;--mt:#1f3a2c;--mtx:#9be0bb;--ln:#2a3f33;--wn:#3a3216;--wnx:#e6cd7a;--hero:#234a37;--btn:#357a58}}
+:root[data-theme=dark]{--bg:#101a15;--sf:#18251d;--ink:#e8f1ea;--mut:#9db3a5;--pl:#8fd1ac;--pk:#6fbf92;--mt:#1f3a2c;--mtx:#9be0bb;--ln:#2a3f33;--wn:#3a3216;--wnx:#e6cd7a;--hero:#234a37;--btn:#357a58}
+h1,h2,h3,.logo,.stat b{font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:.2px}
+.hero h1{font-size:36px}h2{font-size:30px;margin-bottom:10px}.logo{font-size:26px}
+.hero{background:var(--hero)}.btn{background:var(--btn)}.btn.s{background:transparent;color:var(--pl)}.btn.w{background:#fff;color:#1f4a35}
+.chip[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}.m.u{background:var(--btn)}
+.art svg{width:100%;height:150px;display:block;border-radius:12px;margin-bottom:10px}
+#vid{width:100%;max-height:300px;border-radius:12px;background:#000;display:none;margin-top:10px;object-fit:cover}
+.qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.qi{background:#fff;color:#1b2a22;border:1px solid var(--ln);border-radius:12px;padding:10px;text-align:center;font-size:12px}.qi .q{display:flex;justify-content:center;margin-bottom:6px}.qi img,.qi canvas{max-width:100%;height:auto}
+#sm{color:var(--mut);font-size:14px;margin:8px 0;min-height:20px}.info p{margin:6px 0}
+#ov{position:fixed;inset:0;background:#07110c;z-index:50;display:none;align-items:center;justify-content:center}#ov.on{display:flex}
+#ovid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame{position:relative;width:min(70vw,280px);aspect-ratio:1;border-radius:26px;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 0 100vmax rgba(7,17,12,.6)}
+.frame .ln{position:absolute;left:8%;right:8%;top:10%;height:2px;background:#8fd1ac;box-shadow:0 0 14px #8fd1ac;animation:sl 2s ease-in-out infinite alternate}@keyframes sl{to{top:90%}}
+@media(prefers-reduced-motion:reduce){.frame .ln{animation:none;top:50%}}
+.oh{position:absolute;left:0;right:0;text-align:center;bottom:calc(120px + env(safe-area-inset-bottom,0px));color:#fff;font:600 22px 'Cormorant Garamond',Georgia,serif}
+#oc{position:absolute;bottom:calc(44px + env(safe-area-inset-bottom,0px))}#sc{padding:14px 26px;font-size:16px}
+</style></head><body>
+<div class="wrap">
+<header><span class="logo">Bodywise Companion</span><button class="chip" id="th" aria-label="Toggle theme">◐</button></header>
+<div class="note">Independent student concept, not an official Be Bodywise app. It gives general information only and does not diagnose. Always follow the product label.</div>
+
+<section class="sec on" id="home"></section>
+
+<section class="sec" id="assess"><h2>Tell us about you</h2>
+<div class="card">
+<label for="nm">First name</label><input id="nm" autocomplete="given-name">
+<label for="ag">Age group</label><select id="ag"><option>Under 18</option><option selected>18–24</option><option>25–34</option><option>35–44</option><option>45+</option></select>
+<label>Main concern</label><div class="chips" id="cc"></div>
+<label for="sk">Skin type (optional)</label><select id="sk"><option value="">Not sure</option><option>Oily</option><option>Dry</option><option>Combination</option><option>Sensitive</option><option>Normal</option></select>
+<label for="hr">Hair type (optional)</label><select id="hr"><option value="">Not sure</option><option>Straight</option><option>Wavy</option><option>Curly</option><option>Thinning</option></select>
+<label for="bd">Budget</label><select id="bd"><option>Any</option><option>Budget-friendly</option><option>Mid-range</option><option>Premium</option></select>
+<label for="al">Ingredients that irritate you (optional)</label><input id="al" placeholder="e.g. fragrance, alcohol">
+<label for="cp">Products you already use (optional)</label><textarea id="cp" rows="2"></textarea>
+<p><button class="btn" id="sv">Save my profile</button> <button class="btn s" id="clr">Clear my data</button></p><div id="svm" aria-live="polite"></div>
+</div></section>
+
+<section class="sec" id="find"><h2>Find my products</h2>
+<div class="chips" id="fc"></div><div class="grid" id="pg"></div>
+<div class="note">Illustrations show product types, not actual packaging or live listings. Check formulations, prices and directions on the official Be Bodywise website.</div></section>
+
+<section class="sec" id="scan"><h2>Scan product QR</h2>
+<div class="card"><p style="margin-top:0">Scan the QR code on a pack to see how to use it and what to watch for.</p>
+<div class="row" style="flex-wrap:wrap;justify-content:flex-start"><button class="btn" id="sc">📷 Scan with camera</button>
+<label class="btn s" style="margin:0;cursor:pointer">Upload QR photo<input type="file" id="sf" accept="image/*" style="display:none"></label></div>
+<video id="vid" muted playsinline></video><canvas id="cv" style="display:none"></canvas>
+<div id="sm" aria-live="polite"></div>
+<label for="scode">Or type the code on the pack</label><div class="row"><input id="scode" placeholder="e.g. BW-003"><button class="btn" id="sg">Find</button></div></div>
+<div id="sr"></div><div id="shist"></div>
+<div class="card"><h3>Try demo QR codes</h3><p style="margin-top:4px;color:var(--mut)">Point another device’s camera here, or tap a code to open it. Real packs would carry their own codes.</p><div class="qrs" id="dq"></div></div></section>
+<section class="sec" id="rout"><h2>My routine</h2>
+<div class="card"><label for="rs">Product or step</label><input id="rs" placeholder="e.g. Gentle cleanser">
+<label for="rt">When</label><select id="rt"><option>Morning</option><option>Evening</option><option>Weekly</option></select>
+<label for="rn">Note (optional)</label><input id="rn" placeholder="e.g. patch test first">
+<p><button class="btn" id="ra">Add step</button></p></div><div id="rl"></div></section>
+
+<section class="sec" id="jour"><h2>Progress journal</h2>
+<div class="card"><label for="jd">Date</label><input type="date" id="jd">
+<label for="js">What did you notice?</label><select id="js"><option>Comfortable</option><option>No noticeable change</option><option>Some improvement</option><option>Irritation</option><option>Worsening concern</option></select>
+<label for="jn">Notes</label><textarea id="jn" rows="3"></textarea>
+<p><button class="btn" id="ja">Save entry</button></p>
+<p class="note" style="margin:0">Results vary and take time. If you notice irritation or worsening, stop the product and see a doctor.</p></div><div id="jl"></div></section>
+
+<section class="sec" id="chatS"><h2>Care assistant</h2>
+<div class="card"><div id="chat" aria-live="polite"></div>
+<div class="chips" id="qs"></div>
+<div class="row"><input id="ci" placeholder="Ask about irritation, ingredients, routines…"><button class="btn" id="cs">Send</button></div></div></section>
+
+<section class="sec" id="help"><h2>Help &amp; feedback</h2>
+<div class="card"><h3>Orders, returns or refunds?</h3><p>This app can’t see your orders. Use the official site for real support.</p>
+<a class="btn" style="display:inline-block;text-decoration:none" href="https://bebodywise.com" target="_blank" rel="noopener">Open official website</a></div>
+<div class="card"><h3>Tell us how this prototype can improve</h3>
+<label for="fk">Topic</label><select id="fk"><option>Product guide</option><option>Routine</option><option>Journal</option><option>Assistant</option><option>Other</option></select>
+<label for="ft">Comments</label><textarea id="ft" rows="3"></textarea><p><button class="btn" id="fs">Send feedback</button></p><div id="fm" aria-live="polite"></div></div></section>
+</div>
+<div id="ov" role="dialog" aria-modal="true" aria-label="QR scanner"><video id="ovid" muted playsinline></video><div class="frame"><b class="ln"></b></div><p class="oh">Align the QR code inside the frame</p><button class="btn w" id="oc">Close</button></div>
+<nav id="nav"></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+var S={p:{},r:[],j:[],f:[]},KEY='bw_companion';
+try{var d=localStorage.getItem(KEY);if(d)S=Object.assign(S,JSON.parse(d))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var CONC=['Acne','Body acne','Dryness','Pigmentation','Hair fall','Dandruff','Underarm care','Build a routine'];
+var TABS=[['home','🏠','Home'],['assess','📝','Profile'],['find','🔍','Products'],['scan','📷','Scan'],['rout','✅','Routine'],['jour','📓','Journal'],['chatS','💬','Assistant'],['help','🛟','Help']];
+var CAT={'Acne':'Body acne','Body acne':'Body acne','Dryness':'Hydration','Pigmentation':'Underarm care','Hair fall':'Hair','Dandruff':'Hair','Underarm care':'Underarm care','Build a routine':'All'};
+var PR=[
+['Hair','Hair-growth support serum','Aimed at thinning or hair fall. Use as directed, usually on a clean scalp. Visible change often takes months, so track it in your journal. Stop if the scalp stings or itches.'],
+['Hair','Anti-dandruff shampoo','For flaking and itchy scalp. Leave on for the time stated on the label, then rinse well. See a doctor if flaking is severe or persistent.'],
+['Body acne','Body wash for bumps and back acne','Targets clogged pores on the back, chest and arms. Start a few times a week, patch test first, and avoid broken skin.'],
+['Body acne','Gentle exfoliating body lotion','Helps with rough, bumpy skin. Go slow, use sunscreen in the day, and do not combine with other strong exfoliants unless the label says so.'],
+['Underarm care','Underarm exfoliating serum or roll-on','Underarm skin is sensitive. Patch test, start with the lowest frequency on the label, avoid use right after shaving, and stop if there is burning or redness.'],
+['Underarm care','Underarm brightening cream','Gradual use over weeks. Apply on clean, dry skin and use sun protection. Do not expect overnight change.'],
+['Hydration','Light body moisturiser','Daily hydration after a shower while skin is slightly damp. Fragrance-free options suit sensitive skin better.'],
+['Hydration','Lip and hand care balm','For dry patches through the day. Reapply as needed. Switch if you notice a reaction.']];
+var FIL=['All','Hair','Body acne','Underarm care','Hydration'],cf='All';
+var KB=[
+[/irrit|burn|red|sting|rash|itch|react/,'Stop using the product now and rinse with water. Skip other actives until skin calms. If redness, swelling or pain continues, or you have trouble breathing, see a doctor or get urgent care. Log it in your journal.'],
+[/ingredient|acid|retinol|niacin|salicylic|glycolic|active/,'Ingredient names can be confusing. Actives like acids can dry or irritate if you stack several at once. Introduce one new active at a time, patch test, and read the label. I can’t check compatibility automatically yet.'],
+[/routine|order|how often|frequency|morning|night|evening/,'Keep it simple: cleanse, treat, moisturise, and use sunscreen in the morning. Add one new product every 1–2 weeks so you can tell what works. Build yours in the Routine tab.'],
+[/choose|which|pick|recommend|suggest|best/,'Start with your main concern in Profile, then use Products to filter by category. Compare the stated purpose and precautions, and confirm details on the official label.'],
+[/patch/,'Patch test: apply a small amount on the inner forearm, wait 24 hours, and check for redness or itching. Only continue if the skin looks normal.'],
+[/underarm|armpit/,'Underarm skin is delicate. Patch test, use the lowest label frequency, avoid right after shaving, and stop if it burns or turns red.'],
+[/hair|dandruff|scalp/,'Hair results take time, often a few months with steady use. Track notes in the Journal. For sudden or patchy hair loss, see a dermatologist.'],
+[/dermat|doctor|doctors|medical|serious|severe/,'See a dermatologist for persistent acne, painful or spreading rashes, sudden hair loss, or anything that worries you. Bring your Journal entries to help the visit.'],
+[/order|refund|return|delivery/,'I can’t see orders. Please use the official Be Bodywise website for order, return and refund help.']];
+function reply(q){q=q.toLowerCase();for(var i=0;i<KB.length;i++)if(KB[i][0].test(q))return KB[i][1];
+return 'I can help with general questions on irritation, ingredients, routines, picking products and when to see a doctor. For medical concerns, please see a qualified professional.'}
+
+function nav(){$('nav').innerHTML=TABS.map(function(t){return '<button data-t="'+t[0]+'"><span class="i">'+t[1]+'</span>'+t[2]+'</button>'}).join('')}
+function go(id){if(id!=='scan'&&typeof stopCam==='function')stopCam();if(id==='scan')demoQR();document.querySelectorAll('.sec').forEach(function(s){s.classList.toggle('on',s.id===id)});
+document.querySelectorAll('nav button').forEach(function(b){if(b.dataset.t===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+if(id==='home')home();window.scrollTo(0,0)}
+function home(){var p=S.p,n=p.name?esc(p.name):'there',c=p.concern;
+var steps=S.r.slice(0,3).map(function(r){return '<div class="row"><span>'+esc(r.s)+'</span><span class="tag">'+r.t+'</span></div>'}).join('')||'<div class="empty">No steps yet.</div>';
+$('home').innerHTML='<div class="hero"><h1>Hi '+n+', let’s sort your routine.</h1><p>'+(c?'Your focus: <b>'+esc(c)+'</b>.':'Tell us your concern and we’ll point you to the right product types.')+'</p><button class="btn w" data-g="'+(c?'find':'assess')+'">'+(c?'See matching products':'Start my profile')+'</button></div>'+
+'<div class="grid"><div class="card stat"><b>'+S.r.length+'</b>routine steps</div><div class="card stat"><b>'+S.r.filter(function(r){return r.d}).length+'</b>done today</div><div class="card stat"><b>'+S.j.length+'</b>journal entries</div></div>'+
+'<div class="card"><h3>Your routine</h3>'+steps+'<p><button class="btn s" data-g="rout">Edit routine</button></p></div>'+
+'<div class="card"><h3>Not sure where to start?</h3><p>Ask the care assistant about irritation, ingredients or building a routine.</p><button class="btn s" data-g="chatS">Ask the assistant</button></div>'}
+function chips(el,list,sel,fn){el.innerHTML=list.map(function(x){return '<button class="chip" aria-pressed="'+(x===sel)+'">'+x+'</button>'}).join('');
+el.onclick=function(e){if(e.target.classList.contains('chip'))fn(e.target.textContent)}}
+var cc=S.p.concern||'';
+function profile(){chips($('cc'),CONC,cc,function(v){cc=v;profile()});var p=S.p;$('nm').value=p.name||'';if(p.age)$('ag').value=p.age;$('sk').value=p.skin||'';$('hr').value=p.hair||'';if(p.budget)$('bd').value=p.budget;$('al').value=p.avoid||'';$('cp').value=p.current||''}
+function art(n){n=n.toLowerCase();var D='#1f4a35',M='#3f8a64',L='#7fb394',P='#f6f3ea',s;
+var lb=function(x,y,w,h){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+P+'"/><rect x="'+(x+5)+'" y="'+(y+6)+'" width="'+(w-10)+'" height="3" rx="1.5" fill="'+D+'"/><rect x="'+(x+8)+'" y="'+(y+12)+'" width="'+(w-16)+'" height="2.5" rx="1" fill="'+L+'"/>'};
+if(/roll-on/.test(n))s='<rect x="44" y="46" width="32" height="58" rx="9" fill="'+M+'"/><rect x="48" y="30" width="24" height="18" rx="7" fill="'+D+'"/><circle cx="60" cy="26" r="9" fill="'+L+'"/>'+lb(48,64,24,26);
+else if(/hair-growth/.test(n))s='<rect x="40" y="50" width="40" height="54" rx="8" fill="'+L+'"/><rect x="52" y="38" width="16" height="13" fill="'+D+'"/><ellipse cx="60" cy="27" rx="9" ry="13" fill="'+D+'"/>'+lb(45,66,30,26);
+else if(/shampoo/.test(n))s='<rect x="42" y="32" width="36" height="74" rx="10" fill="'+M+'"/><rect x="50" y="18" width="20" height="15" rx="3" fill="'+D+'"/>'+lb(46,58,28,34);
+else if(/wash|moisturiser/.test(n))s='<rect x="36" y="48" width="48" height="58" rx="10" fill="'+M+'"/><rect x="57" y="28" width="6" height="21" fill="'+D+'"/><rect x="48" y="22" width="28" height="8" rx="4" fill="'+D+'"/>'+lb(42,66,36,30);
+else if(/cream/.test(n))s='<rect x="28" y="64" width="64" height="40" rx="10" fill="'+L+'"/><rect x="26" y="48" width="68" height="18" rx="6" fill="'+D+'"/>'+lb(40,74,40,22);
+else s='<rect x="40" y="32" width="40" height="60" rx="7" fill="'+M+'"/><rect x="40" y="90" width="40" height="12" rx="2" fill="'+D+'"/><rect x="50" y="18" width="20" height="15" rx="3" fill="'+D+'"/>'+lb(45,48,30,30);
+return '<svg viewBox="0 0 120 120" role="img" aria-label="Illustration of '+n+'" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="14" fill="#e2efe6"/><circle cx="96" cy="26" r="22" fill="#cfe3d5"/><circle cx="20" cy="100" r="16" fill="#d6e8dc"/>'+s+'</svg>'}
+function products(){chips($('fc'),FIL,cf,function(v){cf=v;products()});
+var L=PR.filter(function(x){return cf==='All'||x[0]===cf});
+$('pg').innerHTML=L.map(function(x,i){return '<div class="card"><div class="art">'+art(x[1])+'</div><span class="tag">'+x[0]+'</span><h3 style="margin:8px 0">'+x[1]+'</h3><details><summary>View guidance</summary><p>'+x[2]+'</p><p><b>Always</b> patch test first and follow the label.</p></details><p><button class="btn s" data-add="'+esc(x[1])+'">Add to routine</button></p></div>'}).join('')}
+function routine(){var h='';['Morning','Evening','Weekly'].forEach(function(t){var L=S.r.map(function(r,i){return[r,i]}).filter(function(a){return a[0].t===t});
+if(L.length)h+='<div class="card"><h3>'+t+'</h3>'+L.map(function(a){return '<div class="row'+(a[0].d?' done':'')+'"><label style="display:flex;gap:10px;align-items:center;margin:6px 0"><input type="checkbox" data-c="'+a[1]+'"'+(a[0].d?' checked':'')+'><span>'+esc(a[0].s)+(a[0].n?' <small>('+esc(a[0].n)+')</small>':'')+'</span></label><button class="x" data-rm="'+a[1]+'" aria-label="Delete step">✕</button></div>'}).join('')+'</div>'});
+$('rl').innerHTML=h||'<div class="empty">Add your first step above, or pick one from Products.</div>'}
+function journal(){$('jl').innerHTML=S.j.length?S.j.slice().reverse().map(function(e){return '<div class="card"><div class="row"><b>'+esc(e.d)+'</b><span class="tag">'+esc(e.s)+'</span></div><p style="margin:6px 0 0">'+esc(e.n)+'</p></div>'}).join(''):'<div class="empty">No entries yet. Log how your skin or hair feels each week.</div>'}
+function say(t,w){var d=document.createElement('div');d.className='m '+w;d.textContent=t;$('chat').appendChild(d);$('chat').scrollTop=1e5}
+function ask(q){q=q.trim();if(!q)return;say(q,'u');say(reply(q),'b');$('ci').value=''}
+
+document.addEventListener('click',function(e){var t=e.target.closest('[data-t],[data-g],[data-add],[data-rm]');if(!t)return;
+if(t.dataset.t)go(t.dataset.t);if(t.dataset.g)go(t.dataset.g);
+if(t.dataset.rm){S.r.splice(+t.dataset.rm,1);save();routine()}
+if(t.dataset.add){S.r.push({s:t.dataset.add,t:'Morning',n:'',d:false});save();t.textContent='Added ✓'}});
+$('rl').addEventListener('change',function(e){if(e.target.dataset.c!=null){S.r[+e.target.dataset.c].d=e.target.checked;save();routine()}});
+$('sv').onclick=function(){S.p={name:$('nm').value.trim(),age:$('ag').value,concern:cc,skin:$('sk').value,hair:$('hr').value,budget:$('bd').value,avoid:$('al').value,current:$('cp').value};
+if(cc&&CAT[cc])cf=CAT[cc]==='All'?'All':CAT[cc];save();$('svm').innerHTML='<p class="tag">Saved</p>';home()};
+$('clr').onclick=function(){if(confirm('Clear your profile, routine, journal and feedback from this browser?')){S={p:{},r:[],j:[],f:[]};cc='';save();profile();routine();journal();home();$('svm').textContent='Data cleared.'}};
+$('ra').onclick=function(){var s=$('rs').value.trim();if(!s){$('rs').focus();return}S.r.push({s:s,t:$('rt').value,n:$('rn').value.trim(),d:false});$('rs').value='';$('rn').value='';save();routine()};
+$('ja').onclick=function(){if(!$('jd').value){$('jd').focus();return}S.j.push({d:$('jd').value,s:$('js').value,n:$('jn').value.trim()});$('jn').value='';save();journal()};
+$('cs').onclick=function(){ask($('ci').value)};$('ci').onkeydown=function(e){if(e.key==='Enter')ask($('ci').value)};
+$('fs').onclick=function(){var t=$('ft').value.trim();if(!t){$('ft').focus();return}S.f.push({k:$('fk').value,t:t,d:new Date().toISOString()});$('ft').value='';save();$('fm').innerHTML='<p class="tag">Thanks, feedback saved on this device.</p>'};
+$('th').onclick=function(){var r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dk?'light':'dark'};
+$('qs').innerHTML=['My skin is irritated','Which product should I pick?','How do I build a routine?','What is a patch test?'].map(function(q){return '<button class="chip">'+q+'</button>'}).join('');
+$('qs').onclick=function(e){if(e.target.classList.contains('chip'))ask(e.target.textContent)};
+var stream=null,raf=0,qrDone=false;S.sh=S.sh||[];
+function pcode(i){return 'BW-'+('00'+(i+1)).slice(-3)}
+function findByCode(t){var m=String(t||'').toUpperCase().match(/BW-?(\d{1,3})/)||String(t||'').trim().match(/^(\d{1,3})$/);if(!m)return -1;var i=+m[1]-1;return PR[i]?i:-1}
+function smsg(t){$('sm').textContent=t}
+function showP(i){var x=PR[i];$('sr').innerHTML='<div class="card info"><div class="art">'+art(x[1])+'</div><span class="tag">'+x[0]+'</span> <span class="tag">'+pcode(i)+'</span><h3 style="margin:8px 0">'+x[1]+'</h3><p>'+x[2]+'</p><p><b>Before first use:</b> patch test on a small area and wait 24 hours.</p><p><b>Stop and seek advice if:</b> you notice burning, swelling, spreading redness or a rash.</p><p style="color:var(--mut);font-size:14px">Confirm ingredients and directions on the pack or the official website.</p><p><button class="btn" data-add="'+esc(x[1])+'">Add to routine</button> <button class="btn s" data-g="chatS">Ask the assistant</button></p></div>';$('sr').scrollIntoView({behavior:'smooth',block:'start'})}
+function hist(){$('shist').innerHTML=S.sh.length?'<div class="card"><h3>Recently scanned</h3><div class="chips">'+S.sh.map(function(i){return '<button class="chip" data-sh="'+i+'">'+esc(PR[i][1])+'</button>'}).join('')+'</div></div>':''}
+function handle(t){var i=findByCode(t);if(i<0){smsg('Code not recognised: '+String(t).slice(0,50)+'. This prototype only knows its demo codes.');return}
+S.sh=[i].concat(S.sh.filter(function(k){return k!==i})).slice(0,5);save();smsg('Found '+pcode(i));showP(i);hist()}
+function stopCam(){cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}$('ov').classList.remove('on')}
+function tick(){if(!stream)return;var v=$('ovid');if(v.readyState>=2&&v.videoWidth){var c=$('cv'),w=v.videoWidth,h=v.videoHeight;c.width=w;c.height=h;var cx=c.getContext('2d',{willReadFrequently:true});cx.drawImage(v,0,0,w,h);var r=window.jsQR&&jsQR(cx.getImageData(0,0,w,h).data,w,h);if(r&&r.data){stopCam();handle(r.data);return}}raf=requestAnimationFrame(tick)}
+$('sc').onclick=function(){if(!window.jsQR){smsg('Scanner could not load. Type the code instead.');return}
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){smsg('Camera is not available here. Upload a photo or type the code.');return}
+smsg('Opening camera, tap Allow if asked.');navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(s){stream=s;var v=$('ovid');v.srcObject=s;$('ov').classList.add('on');v.play();smsg('Point the camera at the QR code…');tick()}).catch(function(){smsg('Camera blocked or unavailable. Upload a photo or type the code instead.')})};
+$('sf').onchange=function(e){var f=e.target.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var c=$('cv');c.width=im.width;c.height=im.height;var cx=c.getContext('2d');cx.drawImage(im,0,0);var r=window.jsQR&&jsQR(cx.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(r&&r.data)handle(r.data);else smsg('No QR code found in that photo. Try a clearer, closer shot.')};im.src=fr.result};fr.readAsDataURL(f);e.target.value=''};
+$('sg').onclick=function(){handle($('scode').value)};$('scode').onkeydown=function(e){if(e.key==='Enter')handle($('scode').value)};
+document.addEventListener('click',function(e){var t=e.target.closest('[data-sh],[data-qr]');if(!t)return;var i=t.dataset.sh!=null?t.dataset.sh:t.dataset.qr;showP(+i)});
+function demoQR(){hist();if(qrDone)return;qrDone=true;var g=$('dq');PR.forEach(function(x,i){var d=document.createElement('div');d.className='qi';d.dataset.qr=i;d.style.cursor='pointer';var q=document.createElement('div');q.className='q';d.appendChild(q);var c=document.createElement('div');c.textContent=pcode(i)+' · '+x[1];d.appendChild(c);g.appendChild(d);try{new QRCode(q,{text:pcode(i),width:110,height:110,correctLevel:QRCode.CorrectLevel.M})}catch(err){q.textContent=pcode(i)}})}
+$('oc').onclick=function(){stopCam()};document.addEventListener('keydown',function(e){if(e.key==='Escape')stopCam()});
+$('jd').value=new Date().toISOString().slice(0,10);
+nav();say('Hi! I can answer general questions about care routines, ingredients and irritation. I’m not a doctor.','b');
+if(CAT[cc])cf=CAT[cc];profile();products();routine();journal();go('home');
+</script></body></html>
